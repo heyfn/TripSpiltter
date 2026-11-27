@@ -1,0 +1,266 @@
+:root {
+  /* Palette */
+  --color-wine-dark: #340a0e; /* darkest burgundy */
+  --color-wine: #570f1d; /* burgundy */
+  --color-rose: #6f2b34; /* dusty rose */
+  --color-ink: #111506; /* near-black olive */
+  --color-olive-dark: #323522; /* dark olive (defined, not used yet) */
+  --color-olive: #81815d; /* olive: borders and decoration, never text */
+
+  /* Derived */
+  --color-ivory: #f4f0e6;
+  --color-white: #ffffff;
+  --color-rose-tint: #f2e2e4;
+  --color-olive-tint: #ececdd;
+
+  /* Neutrals */
+  --color-bg: var(--color-ivory);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-olive-tint); /* row hover, button hover */
+  --color-table-header-bg: var(--color-rose-tint);
+  --color-text: var(--color-ink);
+  --color-text-muted: #5b5e48; /* only on ivory, white or rose tint */
+  --color-border: #ddd8c9; /* decorative: card edges and dividers */
+  --color-border-strong: var(--color-olive); /* control borders: 4.0:1 on white, 3.5:1 on ivory */
+
+  /* Accent (burgundy) */
+  --color-accent: var(--color-wine);
+  --color-accent-hover: var(--color-wine-dark);
+  --color-accent-soft: var(--color-rose-tint); /* selected segmented option */
+  --color-on-accent: var(--color-white);
+
+  /* Focus ring (outside the header) */
+  --color-focus: var(--color-rose);
+
+  /* Success */
+  --color-success: #3f5a2a;
+  --color-success-bg: #eaf0df;
+  --color-success-edge: var(--color-success); /* decorative left border */
+
+  /* Danger */
+  --color-danger: #b3261e;
+  --color-danger-hover: #8f1d17;
+  --color-danger-bg: var(--color-rose-tint);
+  --color-danger-edge: var(--color-danger); /* decorative left border */
+
+  /* Warning (defined for later use; not applied anywhere yet) */
+  --color-warning: #92400e;
+  --color-warning-bg: #fffbeb;
+
+  /* Header */
+  --color-header-bg: linear-gradient(
+    90deg,
+    var(--color-wine-dark),
+    var(--color-wine)
+  );
+  --color-header-text: var(--color-ivory);
+  --color-header-group-bg: rgb(242 226 228 / 14%); /* rose tint over the gradient */
+  --color-header-hover-bg: rgb(242 226 228 / 16%);
+  --color-header-active-bg: var(--color-ivory);
+  --color-header-active-text: var(--color-wine);
+  --color-header-focus: var(--color-ivory);
+  --color-header-line: var(--color-olive); /* thin decorative line */
+
+  /* Calendar popup: a dark card like the header */
+  --color-calendar-bg: var(--color-wine-dark);
+  --color-calendar-text: var(--color-ivory); /* 15.4:1 on the card */
+  --color-calendar-label: #baaba5; /* weekday labels: ivory at 70%, 7.9:1 */
+  --color-calendar-dim: #8a726f; /* days that cannot be chosen (disabled) */
+  --color-calendar-hover: rgb(244 240 230 / 16%);
+  --color-calendar-selected-bg: var(--color-ivory);
+  --color-calendar-selected-text: var(--color-wine); /* 12.4:1 on ivory */
+  --color-calendar-focus: var(--color-ivory); /* focus ring on the dark card */
+  --color-calendar-bar: var(--color-olive); /* decorative top bar */
+  /* Fades the date wheels' rows towards their top and bottom edges. */
+  --mask-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0%),
+    rgb(0 0 0) 30%,
+    rgb(0 0 0) 70%,
+    rgb(0 0 0 / 0%)
+  );
+
+  /* Dialog backdrop */
+  --color-overlay: rgb(52 10 14 / 60%);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radius scale */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius: var(--radius-sm); /* kept so older usages still work */
+
+  /* Burgundy-tinted soft shadows */
+  --shadow-sm: 0 1px 2px rgb(52 10 14 / 8%), 0 1px 3px rgb(52 10 14 / 10%);
+  --shadow-md: 0 8px 24px rgb(52 10 14 / 28%);
+
+  /* The one font for the whole app */
+  --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  /* Type scale (Cormorant has a small x-height, so sizes start larger) */
+  --font-sm: 1rem;
+  --font-base: 1.125rem;
+  --font-lg: 1.375rem;
+  --font-xl: 1.75rem;
+  --font-h1: 2.25rem;
+  --font-brand: 1.5rem;
+  --font-h2: 1.5rem;
+
+  /* Shared page container: used by the navbar and the page content */
+  --container-max: 68rem;
+  --page-gutter: var(--space-4);
+  --section-gap: var(--space-5);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: var(--space-5);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-base);
+  /* Cormorant's default figures are old-style; money needs lining figures. */
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  /* Long words must wrap instead of causing sideways scrolling. */
+  overflow-wrap: anywhere;
+}
+
+/* Browsers do not pass the page font into form controls (or into the open
+   list of a dropdown) on their own. */
+button,
+input,
+select,
+textarea,
+option,
+optgroup {
+  font-family: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--page-gutter) var(--space-6);
+}
+
+h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-h1);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/* Dusty-rose ring with a surface-coloured gap. (Inside the header the navbar
+   styles switch it to ivory.) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex='0']:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+
+/* Short colour changes only; switched off for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  input,
+  select,
+  tbody tr {
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+}
+
+/* Hidden on screen but still read by screen readers. Used as a plain
+   class name ("visually-hidden") because CSS Modules would rename it. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Customisable dropdowns (Chrome and Edge 135 and later). This lets the OPEN
+   list use the app's font and colours. Browsers that do not support it ignore
+   the whole block and keep drawing their own list. The elements are still
+   normal <select> and <option>, so keyboard and screen reader behaviour is
+   unchanged. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  ::picker(select) {
+    padding: var(--space-1);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+  }
+
+  option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: 0 var(--space-3);
+    font: inherit;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  option:hover {
+    background: var(--color-surface-muted);
+  }
+
+  /* The chosen option: bold, tinted, and the built-in check mark. */
+  option:checked {
+    font-weight: 700;
+    background: var(--color-accent-soft);
+  }
+}

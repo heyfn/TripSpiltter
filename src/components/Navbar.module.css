@@ -1,0 +1,63 @@
+.nav {
+  background: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-header-line);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Same width and side padding as <main>, so the left edges line up. */
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--page-gutter);
+}
+
+.brand {
+  margin-right: auto;
+  font-size: var(--font-brand);
+  font-weight: 700;
+  color: var(--color-header-text);
+}
+
+/* The links sit in a tinted pill group. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--color-header-group-bg);
+  border-radius: 999px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  font-weight: 500;
+  color: var(--color-header-text);
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.link:not(.active):hover {
+  background: var(--color-header-hover-bg);
+}
+
+/* Current page: a filled pill and bold text (not colour alone). */
+.active {
+  background: var(--color-header-active-bg);
+  color: var(--color-header-active-text);
+  font-weight: 700;
+}
+
+/* On the dark header the focus ring is ivory and has no light gap. */
+.nav a:focus-visible {
+  outline-color: var(--color-header-focus);
+  box-shadow: none;
+}

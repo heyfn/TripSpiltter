@@ -1,0 +1,47 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.label {
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  border-color: var(--color-accent);
+}
+
+/* A thicker red border on invalid controls, in addition to the message text
+   under them. The control itself stays white. */
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'] {
+  border: 2px solid var(--color-danger);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-danger);
+}

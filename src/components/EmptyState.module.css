@@ -1,0 +1,51 @@
+.box {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.message {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-lg);
+  font-weight: 700;
+}
+
+/* Comfortable tap areas for the action (a link or a button). */
+.box a,
+.box button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+/* The link is the main action: filled. */
+.box a {
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.box a:hover {
+  background: var(--color-accent-hover);
+}
+
+/* The button is a control: strong border. */
+.box button {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+}
+
+.box button:hover {
+  background: var(--color-surface-muted);
+}

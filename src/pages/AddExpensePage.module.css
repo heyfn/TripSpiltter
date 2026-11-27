@@ -1,0 +1,106 @@
+/* The form card. It does not stretch across a wide screen. */
+.form {
+  max-width: 40rem;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 40rem) {
+  .form {
+    padding: var(--space-6);
+  }
+}
+
+/* Narrow screens: one column, fields first, then the split. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.fieldsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The gap above does the spacing, not each field's own margin. */
+.fieldsColumn > div,
+.splitColumn > fieldset {
+  margin-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* Wide screens: two equal columns (fields | split), with the buttons in a
+   row underneath. */
+@media (min-width: 56rem) {
+  .form {
+    max-width: none;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    align-items: start;
+    margin-bottom: 0;
+  }
+
+  .fieldsColumn {
+    gap: var(--space-5);
+  }
+
+  .actions {
+    justify-content: flex-end;
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.save,
+.cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Primary: filled burgundy. */
+.save {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.save:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Secondary: outlined, olive control border. */
+.cancel {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+}
+
+.cancel:hover {
+  background: var(--color-surface-muted);
+}

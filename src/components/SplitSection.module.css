@@ -1,0 +1,116 @@
+.section {
+  min-width: 0; /* fieldsets default to min-content width */
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Browsers draw a fieldset legend ON the top border. Floating it full width
+   makes it a normal heading line inside the box, aligned with the content. */
+.section legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+  font-weight: 700;
+}
+
+/* The element after a floated legend must start below it. */
+.section legend + * {
+  clear: both;
+}
+
+/* Segmented-looking choice. The options size to their text and share the row
+   when they fit; on narrow screens they wrap onto separate rows. */
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.segment {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  font-weight: 500;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Selected: rose tint, bold, and a thicker (burgundy) border. The inset line
+   thickens the border without moving anything. The native radio dot stays
+   visible, so the choice is never colour-only. */
+.segment:has(input:checked) {
+  font-weight: 700;
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.segment:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.group {
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) 0 0;
+  border: none;
+}
+
+.group legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* A neat grid of member inputs or checkboxes: 1 column at 360px. */
+.memberGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-3);
+}
+
+/* The grid gap does the spacing, not each field's own margin. */
+.memberGrid > div {
+  margin-bottom: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.segment input,
+.choice input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-danger);
+}

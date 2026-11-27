@@ -1,0 +1,70 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  /* Scrolls if the dialog is taller than the screen. */
+  overflow-y: auto;
+  padding: var(--space-4);
+  background: var(--color-overlay);
+}
+
+.dialog {
+  /* margin: auto centers the dialog but never pushes its top off-screen. */
+  margin: auto;
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-h2);
+}
+
+.message {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.cancel,
+.confirm {
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.cancel {
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+}
+
+.cancel:hover {
+  background: var(--color-surface-muted);
+}
+
+/* The one filled red button, with white text. */
+.confirm {
+  font-weight: 700;
+  color: var(--color-on-accent);
+  background: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+.confirm:hover {
+  background: var(--color-danger-hover);
+}
