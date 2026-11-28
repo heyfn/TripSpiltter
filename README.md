@@ -42,3 +42,5 @@ Money parsing, splitting, balances and validation live in plain TypeScript under
 ## 4. AI use
 
 I used Claude Code in VS Code to scaffold the project, write and review code phase by phase, and explain concepts. I checked each phase by running typecheck, lint and the build, scanning for banned patterns and trying the app in the browser, and I checked the balances against hand-computed numbers.
+
+## Farhat Naaz
